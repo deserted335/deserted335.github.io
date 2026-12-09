@@ -1,0 +1,14 @@
+{# Sidebar: 5 most recent posts #}
+{% if ablog %}
+<div class="ablog-sidebar-item side-recent">
+  <h3>최근 글</h3>
+  <ul>
+    {% for recent in ablog.recent(5, pagename) %}
+    <li>
+      <a href="{{ pathto(recent.docname) }}">{{ recent.title }}</a>
+      <span class="date">{{ recent.date.strftime(ablog.post_date_format_short) }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

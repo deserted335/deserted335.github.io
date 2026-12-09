@@ -2,7 +2,7 @@
 blogpost: true
 date: 2026-12-09
 tags: sphinx, ablog
-category: 공지
+category: 글
 ---
 
 # Sphinx로 블로그를 옮겼어요

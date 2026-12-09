@@ -1,0 +1,11 @@
+{# Sidebar on a post page: date · category · tags, in one compact block #}
+{% if pagename in ablog %}
+{% set post = ablog[pagename] %}
+<div class="ablog-sidebar-item side-postinfo">
+  <p class="date">{% if post.date %}{{ post.date.strftime(ablog.post_date_format) }}{% else %}초안{% endif %}
+    {% for coll in post.category %} · <a href="{{ pathto(coll.docname) }}">{{ coll }}</a>{% endfor %}</p>
+  {% if post.tags %}
+  <p class="tags">{% for coll in post.tags %}<a href="{{ pathto(coll.docname) }}">#{{ coll }}</a> {% endfor %}</p>
+  {% endif %}
+</div>
+{% endif %}

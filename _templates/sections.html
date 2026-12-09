@@ -1,0 +1,20 @@
+{# Sidebar: fixed list of categories with descriptions (order/text: blog_sections in conf.py) #}
+{% if ablog %}
+<div class="ablog-sidebar-item side-sections">
+  <h3>분류</h3>
+  <ul>
+    {% for name, desc in blog_sections %}
+    {% set ns = namespace(coll=none) %}
+    {% for c in ablog.category %}{% if c|string == name %}{% set ns.coll = c %}{% endif %}{% endfor %}
+    <li>
+      {% if ns.coll and ns.coll|length %}
+      <a href="{{ pathto(ns.coll.docname) }}">{{ name }}</a> <span class="count">{{ ns.coll|length }}</span>
+      {% else %}
+      <span class="empty">{{ name }}</span> <span class="count">0</span>
+      {% endif %}
+      <div class="desc">{{ desc }}</div>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endif %}

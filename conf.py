@@ -1,9 +1,9 @@
 # Sphinx + ABlog + Alabaster blog configuration
-import datetime
 
 project = "deserted335"
 author = "deserted335"
-copyright = f"{datetime.date.today().year}, {author}"
+html_show_copyright = False  # no "©year, author" in the footer
+html_show_sourcelink = False  # no "Page source" link in the footer
 language = "ko"
 
 extensions = ["ablog", "myst_parser"]
@@ -23,7 +23,7 @@ html_css_files = ["custom.css"]
 html_baseurl = "https://deserted335.github.io/"
 
 html_theme_options = {
-    "description": "",
+    "description": "시스템 공부, 번역, 커널 기여, 그리고 잡다한 글",
     "github_user": "deserted335",
     "github_repo": "deserted335.github.io",
     "github_button": False,
@@ -31,17 +31,27 @@ html_theme_options = {
     "show_powered_by": False,
 }
 
+templates_path = ["_templates"]
+
+# Sidebar (top to bottom). Templates live in _templates/.
 html_sidebars = {
     "**": [
-        "about.html",
-        "ablog/postcard.html",
-        "ablog/recentposts.html",
-        "ablog/tagcloud.html",
-        "ablog/categories.html",
-        "ablog/archives.html",
+        "about.html",      # blog name + one-line description
+        "postinfo.html",   # on a post page only: date · category · tags
+        "sections.html",   # categories with descriptions
+        "recent.html",     # 5 most recent posts
         "searchbox.html",
     ]
 }
+
+# Categories shown in the sidebar, in this order: (name, description).
+# Use exactly one of these names in each post's `category:` front matter.
+blog_sections = [
+    ("공부", "시스템 공부 노트, 개발 문서 번역"),
+    ("기록", "커널 기여, 패치와 리뷰 기록"),
+    ("글", "미니 에세이, 좋은 글 읽고 쓴 후기"),
+]
+html_context = {"blog_sections": blog_sections}
 
 # --- ABlog -----------------------------------------------------------------
 blog_title = project

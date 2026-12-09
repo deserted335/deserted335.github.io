@@ -63,3 +63,132 @@ div.body p, div.body li {
   word-break: keep-all;     /* don't break Korean words in the middle */
   line-height: 1.75;
 }
+
+/* ---------------------------------------------------------------------
+ * Narrow screens (Alabaster's 940px breakpoint):
+ * put the sidebar above the body text instead of below it
+ * ------------------------------------------------------------------- */
+@media screen and (max-width: 940px) {
+  div.document {
+    display: flex;
+    flex-direction: column;
+  }
+  div.sphinxsidebar {
+    order: -1;
+    /* stay inside the page padding (not edge to edge), with a gap before the body */
+    margin: 0 0 30px 0;
+  }
+  div.clearer {
+    display: none;
+  }
+  /* Alabaster leaves list text black, which is unreadable on the dark sidebar */
+  div.sphinxsidebar ul, div.sphinxsidebar li {
+    color: #ddd;
+  }
+}
+
+/* ---------------------------------------------------------------------
+ * Sidebar / footer links: no dotted underline, solid underline on hover
+ * ------------------------------------------------------------------- */
+div.sphinxsidebar a, div.sphinxsidebar a:hover,
+div.footer a, div.footer a:hover {
+  border-bottom: none;
+  text-decoration: none;
+}
+div.sphinxsidebar a:hover, div.footer a:hover {
+  text-decoration: underline solid;
+  text-underline-offset: 0.2em;
+}
+
+/* ---------------------------------------------------------------------
+ * Search box: input shrinks to fit so the button never sticks out
+ * ------------------------------------------------------------------- */
+div.sphinxsidebar .searchformwrapper,
+div.sphinxsidebar form.search {
+  width: 100%;
+}
+div.sphinxsidebar form.search {
+  display: flex;
+  box-sizing: border-box;
+}
+div.sphinxsidebar form.search input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  box-sizing: border-box;
+}
+div.sphinxsidebar form.search input[type="submit"] {
+  flex: 0 0 auto;
+  width: auto;
+  margin-left: 4px;
+  box-sizing: border-box;
+}
+
+/* ---------------------------------------------------------------------
+ * Sidebar blocks: post info, categories, recent posts
+ * ------------------------------------------------------------------- */
+div.sphinxsidebar p.blurb {
+  font-size: 0.9em;
+  line-height: 1.5;
+  margin: 0.3em 0 1.2em;
+}
+div.sphinxsidebar .ablog-sidebar-item ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+div.sphinxsidebar .side-sections li {
+  margin-bottom: 0.7em;
+}
+div.sphinxsidebar .side-sections .count,
+div.sphinxsidebar .side-recent .date {
+  font-size: 0.8em;
+  color: #999;
+  margin-left: 0.3em;
+}
+div.sphinxsidebar .side-sections .desc {
+  font-size: 0.8em;
+  color: #888;
+  line-height: 1.4;
+}
+div.sphinxsidebar .side-sections .empty {
+  color: #999;
+}
+div.sphinxsidebar .side-recent li {
+  margin-bottom: 0.5em;
+  line-height: 1.4;
+}
+div.sphinxsidebar .side-postinfo {
+  font-size: 0.9em;
+  padding-bottom: 0.8em;
+  margin-bottom: 0.8em;
+  border-bottom: 1px solid #ddd;
+}
+div.sphinxsidebar .side-postinfo p {
+  margin: 0.2em 0;
+}
+@media screen and (max-width: 940px) {
+  div.sphinxsidebar .side-sections .desc,
+  div.sphinxsidebar .side-sections .count,
+  div.sphinxsidebar .side-recent .date {
+    color: #bbb;
+  }
+  div.sphinxsidebar .side-postinfo {
+    border-bottom-color: #555;
+  }
+}
+div.sphinxsidebar .side-recent .date {
+  display: block;
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+/* Sidebar section headings (분류, 최근 글, 빠른 검색): smaller than Alabaster's 24px */
+div.sphinxsidebar h3,
+div.sphinxsidebar h3 a {
+  font-size: 1.05em;
+  font-weight: bold;
+}
+div.sphinxsidebar h3 {
+  margin: 1.4em 0 0.5em;
+}
