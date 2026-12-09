@@ -1,0 +1,19 @@
+{#- One tag / category / year / all posts: list of posts with excerpts -#}
+{%- extends "page.html" %}
+{%- set ko_title = ko_collection_title(header, collection) %}
+{%- block htmltitle %}<title>{{ ko_title|striptags|e }}{{ titlesuffix }}</title>{% endblock %}
+{% block body %}
+<div class="section post-list">
+  <h1>{{ ko_title }}</h1>
+  {% for post in collection %}
+  {% set postlink = post.external_link or (pathto(post.docname) ~ anchor(post)) %}
+  <div class="section post-item">
+    <h2 class="post-title"><a href="{{ postlink }}">{{ post.title }}</a></h2>
+    {% include "ablog/_postmeta.html" %}
+    <div class="post-excerpt">{{ post.to_html(collection.docname) }}</div>
+  </div>
+  {% else %}
+  <p>아직 글이 없어요.</p>
+  {% endfor %}
+</div>
+{% endblock body %}

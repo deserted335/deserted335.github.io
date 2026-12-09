@@ -1,0 +1,6 @@
+{# One line of post metadata: date · category · #tags #}
+<p class="post-meta">
+  {%- if post.date %}{{ post.date.strftime(ablog.post_date_format) }}{% else %}초안{% endif %}
+  {%- for coll in post.category %} · <a href="{{ pathto(coll.docname) }}">{{ coll }}</a>{% endfor %}
+  {%- if post.tags %} · {% for coll in post.tags %}<a class="tag" href="{{ pathto(coll.docname) }}">#{{ coll }}</a>{% if not loop.last %} {% endif %}{% endfor %}{% endif %}
+</p>

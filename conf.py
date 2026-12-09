@@ -51,7 +51,70 @@ blog_sections = [
     ("기록", "커널 기여, 패치와 리뷰 기록"),
     ("글", "미니 에세이, 좋은 글 읽고 쓴 후기"),
 ]
+
+# URL slugs for categories/tags. ABlog's own slugify uses NFKD, which splits
+# Korean syllables into jamo (e.g. blog/category/글/ is written in decomposed
+# form) and GitHub Pages then answers 404. Categories get fixed English slugs;
+# anything else keeps Korean in composed (NFC) form.
+import re
+import unicodedata
+
+import ablog.blog
+import ablog.post
+
+blog_slugs = {"공부": "study", "기록": "log", "글": "writing"}
+
+
+def _slugify(string):
+    string = str(string)
+    if string in blog_slugs:
+        return blog_slugs[string]
+    string = unicodedata.normalize("NFC", string)
+    string = re.sub(r"[^\w\s-]", "", string).strip().lower()
+    return re.sub(r"[-\s]+", "-", string)
+
+
+ablog.blog.slugify = _slugify
+ablog.post.slugify = _slugify
+
+
+# Korean titles for ABlog's list pages (ABlog has no Korean translation).
+def ko_collection_title(header, collection):
+    header, name = str(header or ""), str(collection)
+    return {
+        "All": "모든 글",
+        "Posts tagged": f"#{name}",
+        "Posts in": f"분류: {name}",
+        "Posted in": f"{name}년",
+        "Posts by": f"{name}의 글",
+    }.get(header, "초안" if not header else f"{header} {name}")
+
+
+def ko_catalog_title(title):
+    return {
+        "Tags": "태그",
+        "Categories": "분류",
+        "All posts": "연도별",
+        "Authors": "글쓴이",
+    }.get(str(title), str(title))
+
+
+def ko_group_label(title, collection):
+    name = str(collection)
+    return {"Tags": f"#{name}", "All posts": f"{name}년"}.get(str(title), name)
+
+
 html_context = {"blog_sections": blog_sections}
+
+
+def _add_template_helpers(app, pagename, templatename, context, doctree):
+    context["ko_collection_title"] = ko_collection_title
+    context["ko_catalog_title"] = ko_catalog_title
+    context["ko_group_label"] = ko_group_label
+
+
+def setup(app):
+    app.connect("html-page-context", _add_template_helpers)
 
 # --- ABlog -----------------------------------------------------------------
 blog_title = project

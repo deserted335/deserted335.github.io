@@ -1,0 +1,8 @@
+{#- Previous / next post links at the bottom of a post (not set for drafts) -#}
+{% set post = ablog[pagename] %}
+{% if post.published and ablog.post_show_prev_next and (post.prev or post.next) %}
+<nav class="post-nav">
+  <span class="prev">{% if post.prev %}<a href="{{ pathto(post.prev.docname) }}{{ anchor(post.prev) }}">← {{ post.prev.title }}</a>{% endif %}</span>
+  <span class="next">{% if post.next %}<a href="{{ pathto(post.next.docname) }}{{ anchor(post.next) }}">{{ post.next.title }} →</a>{% endif %}</span>
+</nav>
+{% endif %}

@@ -1,0 +1,22 @@
+{#- All tags / all categories / archive: one group per tag, category or year -#}
+{%- extends "page.html" %}
+{%- set ko_title = ko_catalog_title(title) %}
+{%- block htmltitle %}<title>{{ ko_title|striptags|e }}{{ titlesuffix }}</title>{% endblock %}
+{% block body %}
+<div class="section post-catalog">
+  <h1>{{ ko_title }}</h1>
+  {% for collection in catalog %}{% if collection %}
+  <div class="section catalog-group">
+    <h2><a href="{{ pathto(collection.docname) }}">{{ ko_group_label(title, collection) }}</a> <span class="count">{{ collection|length }}</span></h2>
+    <ul class="catalog-posts">
+      {% for post in collection %}
+      <li>
+        <span class="date">{% if post.date %}{{ post.date.strftime(ablog.post_date_format) }}{% else %}초안{% endif %}</span>
+        <a href="{{ post.external_link or (pathto(post.docname) ~ anchor(post)) }}">{{ post.title }}</a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}{% endfor %}
+</div>
+{% endblock body %}

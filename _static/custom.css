@@ -192,3 +192,76 @@ div.sphinxsidebar h3 a {
 div.sphinxsidebar h3 {
   margin: 1.4em 0 0.5em;
 }
+
+/* ---------------------------------------------------------------------
+ * Post lists (all posts, category, tag, year), catalogs, prev/next nav
+ * ------------------------------------------------------------------- */
+.post-list .post-item {
+  margin: 0 0 2.4em;
+}
+div.body .post-list h2.post-title {
+  font-size: 1.45em;
+  margin: 0 0 0.15em;
+}
+.post-list h2.post-title a,
+.post-meta a,
+.post-catalog a,
+.post-nav a {
+  text-decoration: none;
+  border-bottom: none;
+}
+.post-list h2.post-title a:hover,
+.post-meta a:hover,
+.post-catalog a:hover,
+.post-nav a:hover {
+  text-decoration: underline solid;
+  text-underline-offset: 0.2em;
+}
+.post-meta {
+  font-size: 0.85em;
+  color: #888;
+  margin: 0 0 0.6em;
+}
+.post-meta a {
+  color: #666;
+}
+.post-excerpt p {
+  margin: 0.3em 0;
+}
+.post-catalog .catalog-group {
+  margin-bottom: 1.8em;
+}
+div.body .post-catalog h2 {
+  font-size: 1.2em;
+  margin: 0 0 0.4em;
+}
+.post-catalog .count {
+  font-size: 0.7em;
+  color: #999;
+}
+.post-catalog ul.catalog-posts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.post-catalog ul.catalog-posts li {
+  margin: 0.25em 0;
+}
+.post-catalog .date {
+  color: #999;
+  font-size: 0.9em;
+  margin-right: 0.7em;
+}
+nav.post-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5em;
+  margin-top: 3em;
+  padding-top: 1em;
+  border-top: 1px solid #e5e5e5;
+  font-size: 0.9em;
+}
+nav.post-nav .next {
+  text-align: right;
+  margin-left: auto;
+}
