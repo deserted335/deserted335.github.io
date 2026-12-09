@@ -9,10 +9,11 @@ language = "ko"
 extensions = ["ablog", "myst_parser"]
 
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
-exclude_patterns = ["_build", ".venv", "README.md", "Thumbs.db", ".DS_Store"]
+exclude_patterns = ["_build", ".venv", "templates", "README.md", "Thumbs.db", ".DS_Store"]
 
-myst_enable_extensions = ["colon_fence", "deflist", "linkify", "substitution"]
+myst_enable_extensions = ["colon_fence", "deflist", "linkify", "substitution", "dollarmath", "amsmath", "strikethrough"]
 myst_heading_anchors = 3
+suppress_warnings = ["myst.strikethrough"]  # HTML-only blog, so this is fine
 
 # --- Theme -----------------------------------------------------------------
 html_theme = "alabaster"
