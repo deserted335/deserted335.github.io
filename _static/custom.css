@@ -265,3 +265,10 @@ nav.post-nav .next {
   text-align: right;
   margin-left: auto;
 }
+
+/* Post pages: extra space below the body so the last line can be
+ * scrolled up to the middle of the screen, even for short posts.
+ * (post pages are the ones with the post-info block in the sidebar) */
+div.document:has(.side-postinfo) div.body {
+  padding-bottom: 50vh;
+}
