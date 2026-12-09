@@ -175,4 +175,4 @@ a &= b + c \\
 
 [^1]: 각주 내용은 글 맨 아래에 모여요.
 
-% 다른 글 링크: {doc}`/posts/hello-sphinx` 또는 {doc}`보여줄 이름 </posts/hello-sphinx>`
+% 다른 글 링크: {doc}`/posts/other-post` 또는 {doc}`보여줄 이름 </posts/other-post>`
