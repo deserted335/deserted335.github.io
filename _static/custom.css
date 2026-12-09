@@ -1,0 +1,65 @@
+/* ---------------------------------------------------------------------
+ * Code font: Latin Modern Mono (CS:APP style)
+ * Put the font files in _static/fonts/:
+ *   lmmono10-regular.woff2, lmmono10-italic.woff2
+ * ------------------------------------------------------------------- */
+@font-face {
+  font-family: "LM Mono";
+  src: url("fonts/lmmono10-regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "LM Mono";
+  src: url("fonts/lmmono10-italic.woff2") format("woff2");
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Korean glyphs in code fall back to a Korean monospace/system font */
+  --code-font: "LM Mono", "Latin Modern Mono", "CMU Typewriter Text", "D2Coding", "Nanum Gothic Coding",
+               ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* Body: Korean serif (uses the font if installed, otherwise system serif) */
+  --body-font: Georgia, "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo",
+               "Batang", serif;
+}
+
+pre, code, tt, kbd, samp,
+div.highlight pre,
+.highlight, .literal-block {
+  font-family: var(--code-font) !important;
+  font-variant-ligatures: none;
+}
+
+pre {
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+
+/* Inline code: Alabaster's grey background is kept, but the font is enlarged a bit,
+ * because Latin Modern Mono looks smaller than other monospace fonts */
+code.literal, tt.literal {
+  font-size: 1em;
+}
+
+/* Comments in italics, like CS:APP */
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs, .highlight .ch {
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------------
+ * Body text
+ * ------------------------------------------------------------------- */
+body, div.body, div.sphinxsidebar,
+div.body h1, div.body h2, div.body h3, div.body h4, div.body h5, div.body h6,
+div.sphinxsidebar h3, div.sphinxsidebar h4 {
+  font-family: var(--body-font);
+}
+
+div.body p, div.body li {
+  word-break: keep-all;     /* don't break Korean words in the middle */
+  line-height: 1.75;
+}
